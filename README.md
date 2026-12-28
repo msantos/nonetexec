@@ -4,24 +4,21 @@ nonetexec *cmd* *...*
 
 # DESCRIPTION
 
-nonetexec: prevent an exec(3)'ed command from opening sockets
+nonetexec: prevent an [exec(3)](https://man.iscode.ca/exec.3)'ed command from opening sockets
 
 `nonetexec` removes the capability of an executed command to open network
 sockets. The process can open filesystem objects or use sockets inherited
 from the parent.
 
 The process may still access the network by using:
-
 * systemd socket activation
-
-* a inetd or [UCSPI](https://jdebp.uk/FGA/UCSPI.html) service with
+* an [inetd](https://man.iscode.ca/openbsd/inetd.8) or [UCSPI](https://jdebp.uk/FGA/UCSPI.html) service with
   standard input and output attached to a socket
-
-* file descriptor passing over a socketpair(2) inherited from the parent
+* file descriptor passing over a [socketpair(2)](https://man.iscode.ca/socketpair.2) inherited from the parent
 
 # EXAMPLES
 
-## curl(1): process does not access network
+## [curl(1)](https://man.iscode.ca/curl.1): process does not access network
 
 ```
 $ nonetexec curl file:///etc/hosts
@@ -34,7 +31,7 @@ ff02::2 ip6-allrouters
 ff02::3 ip6-allhosts
 ```
 
-## curl(1): process attempts to access network
+## [curl(1)](https://man.iscode.ca/curl.1): process attempts to access network
 
 ```
 $ nonetexec curl http://1.1.1.1
