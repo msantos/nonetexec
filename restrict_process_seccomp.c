@@ -90,6 +90,9 @@ int restrict_process(void) {
 #ifdef __NR_socketcall
       SC_DENY(socketcall, ENOSYS),
 #endif
+#ifdef __NR_io_uring_setup
+      SC_DENY(io_uring_setup, ENOSYS),
+#endif
 
       BPF_STMT(BPF_RET + BPF_K, SECCOMP_FILTER_ALLOW)};
 
